@@ -48,7 +48,7 @@
       <a href="#catalogo">SUMINISTROS</a>
       <a href="#distribucion">ZONA SEGURA</a>
       <a href="#contacto">RADIO</a>
-      <a href="https://mgls-semana12.my.canva.site/termo-bomba-modelo-canvas" onclick="event.stopPropagation();">PRESENTACION</a>
+      <a href="#presentacion" onclick="event.preventDefault(); event.stopImmediatePropagation(); document.getElementById('modal-canva').style.display='flex';">PRESENTACION</a>
     </nav>
     <div class="progress"><span id="progress"></span></div>
   </header>
@@ -266,5 +266,18 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
+
+  <!-- Visor de presentación dentro de la página -->
+  <div id="modal-canva" style="display:none; position:fixed; inset:0; background:rgba(7,8,6,.95); z-index:99999; flex-direction:column; padding:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-family:'Share Tech Mono',monospace; color:#7dff5a;">
+      <span>EXPEDIENTE · MODELO CANVAS</span>
+      <div style="display:flex; gap:8px;">
+        <a href="https://mgls-semana12.my.canva.site/termo-bomba-modelo-canvas" target="_blank" rel="noopener noreferrer" style="background:#1a1c15; color:#7dff5a; border:1px solid #5f7a3a; padding:6px 12px; text-decoration:none; font-size:14px;">PANTALLA COMPLETA ↗</a>
+        <button type="button" onclick="document.getElementById('modal-canva').style.display='none';" style="background:#1a1c15; color:#fff; border:1px solid #5f7a3a; padding:6px 14px; cursor:pointer; font-family:inherit; font-size:14px;">CERRAR ✕</button>
+      </div>
+    </div>
+    <iframe src="https://mgls-semana12.my.canva.site/termo-bomba-modelo-canvas" style="width:100%; height:100%; border:1px solid #5f7a3a; background:#0b0d0a;" allowfullscreen></iframe>
+  </div>
+  
 </body>
 </html>
