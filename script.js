@@ -211,7 +211,7 @@ function upd(){ qEl.textContent = qty; tEl.textContent = money(qty * CONFIG.prec
 $('#plus').addEventListener('click', () => { if (qty < 20){ qty++; upd(); } });
 $('#minus').addEventListener('click', () => { if (qty > 1){ qty--; upd(); } });
 $('#order').addEventListener('click', () => {
-  openWA(`Hola, quiero solicitar ${qty} FIZZIÓN (${money(qty*CONFIG.precio)} MXN). ¿Dónde y cuándo podemos coordinar la entrega en Culiacán?`);
+  openWA(`Hola, quiero solicitar ${qty} TERMO BOMBA (${money(qty*CONFIG.precio)} MXN). ¿Dónde y cuándo podemos coordinar la entrega en Culiacán?`);
 });
 upd();
 
