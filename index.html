@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIZZIÓN | Suministros de supervivencia</title>
+  <meta name="description" content="Termo de acero inoxidable con forma de bomba. $250 MXN. Entregas en universidades y puntos de encuentro de Culiacán, Sinaloa.">
+  <meta name="theme-color" content="#0b0d0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked">
+
+  <!-- Capas decorativas (no bloquean clics) -->
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas id="boom" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <div class="crt" aria-hidden="true"></div>
+  <div class="tear" aria-hidden="true"></div>
+
+  <!-- ============ PANTALLA DE ALERTA DE EMERGENCIA ============ -->
+  <div id="alerta" role="dialog" aria-label="Alerta de emergencia">
+    <div class="alert-box">
+      <div class="alert-head"><span class="siren"></span> ALERTA DE EMERGENCIA <span class="siren"></span></div>
+      <div class="hazard"></div>
+      <div id="alert-log" aria-live="polite"></div>
+      <button class="btn btn-small" id="skip-intro" type="button">SALTAR ▸</button>
+    </div>
+  </div>
+
+  <!-- ============ HUD / BARRA SUPERIOR ============ -->
+  <header class="hud">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <!-- LOGOTIPO: reemplaza el archivo img/logo.svg (o cambia el src) -->
+      <img src="img/logo.svg" alt="Logotipo FIZZIÓN" width="34" height="34">
+      <span>FIZZIÓN</span>
+    </a>
+    <div class="status" id="status" data-tone="danger">
+      <i class="led"></i>
+      <span>ESTADO: <b id="status-text">EMERGENCIA</b></span>
+    </div>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#producto">ARTEFACTO</a>
+      <a href="#caracteristicas">STATS</a>
+      <a href="#catalogo">SUMINISTROS</a>
+      <a href="#distribucion">ZONA SEGURA</a>
+      <a href="#contacto">RADIO</a>
+    </nav>
+    <div class="progress"><span id="progress"></span></div>
+  </header>
+
+  <main>
+
+    <!-- ============ A. INICIO ============ -->
+    <section id="inicio" class="hero" data-status="ALERTA ROJA" data-tone="danger">
+      <div class="smoke s1"></div><div class="smoke s2"></div><div class="smoke s3"></div>
+      <div class="hero-inner">
+        <p class="kicker">REFUGIO J205 · TRANSMISIÓN ENTRANTE</p>
+        <h1 class="glitch" data-text="FIZZIÓN">FIZZIÓN</h1>
+        <p class="slogan">EL APOCALIPSIS NO AVISA.<br><em>TU HIDRATACIÓN TAMPOCO DEBERÍA FALLAR.</em></p>
+        <button class="btn btn-big" id="enter" type="button"><span class="led-b"></span>ENTRAR AL REFUGIO</button>
+        <p class="scroll-hint">▼ DESCIENDE AL BÚNKER ▼</p>
+      </div>
+      <svg class="skyline" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#070806" d="M0 260V170l40-8 12-46 28-4 6 40 36-10 8-62 22-6 10 70 44 6 10-34 30-4 4 40 50 4 18-90 26-10 12 100 40-12 8-52 36-6 6 60 60 4 22-110 20-8 18 118 50-10 10-44 30-4 14 58 44 6 8-70 26-8 10 78 52-4 14-38 28-4 4 44 62 8 20-96 24-6 16 100 42-6 8-56 34-6 8 66 56 6 12-40 30-6 6 46 48 4 18-84 22-8 14 94 44-8 10-48 32-4 10 60 46 2 16-72 26-8 10 84 40 0 14-36 24-4 4 40 40 6V260Z"/>
+      </svg>
+    </section>
+
+    <!-- ============ B. PRESENTACIÓN DEL PRODUCTO ============ -->
+    <section id="producto" class="sec concrete" data-status="ARTEFACTO DETECTADO" data-tone="warn">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">EXPEDIENTE Nº 001 · CLASIFICADO</p>
+          <h2 class="sec-title">ARTEFACTO RECUPERADO</h2>
+          <p class="sec-sub">Entre los restos de la civilización apareció esto. Parece una bomba. Es mucho mejor: es un termo.</p>
+        </header>
+
+        <div class="product-grid">
+          <div class="vitrine reveal">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <div class="tag-top">OBJETO Nº 001 · CLASE: HIDRATACIÓN</div>
+            <div class="ring r1"></div><div class="ring r2"></div>
+            <div class="glow"></div>
+            <!-- FOTO PRINCIPAL: reemplaza img/termo.png por tu foto real (recomendado PNG con fondo transparente) -->
+            <img class="artifact" id="artifact" src="img/termo.png" alt="FIZZIÓN, termo de acero inoxidable con forma de bomba">
+            <div class="scan"></div>
+            <div class="tag-bot"><span class="led"></span> ESCANEO COMPLETO</div>
+          </div>
+
+          <div class="datasheet reveal">
+            <h3 class="prod-name">FIZZIÓN</h3>
+            <div class="price-tag"><small>PRECIO DE SUMINISTRO</small><strong><span data-precio>$250</span> MXN</strong></div>
+            <ul class="specs">
+              <li><b>MATERIAL</b> Acero inoxidable</li>
+              <li><b>FUNCIÓN</b> Ayuda a conservar bebidas frías y calientes</li>
+              <li><b>DISEÑO</b> Original, en forma de bomba</li>
+              <li><b>USO</b> Ideal para uso diario y para regalar</li>
+            </ul>
+            <p class="disclaimer">⚠ Aviso: es únicamente un termo para bebidas. No es un arma ni un explosivo.</p>
+            <a class="btn" href="#catalogo" data-boom>PEDIR SUMINISTRO ▸</a>
+          </div>
+        </div>
+
+        <!-- GALERÍA: coloca tus fotos reales en img/foto-1.jpg, foto-2.jpg y foto-3.jpg y aparecen solas -->
+        <div class="gallery reveal" id="gallery">
+          <div class="slot"><img data-src="img/foto-1.jpg" alt="Foto real del termo 1"><span>FOTO REAL 01<br><small>img/foto-1.jpg</small></span></div>
+          <div class="slot"><img data-src="img/foto-2.jpg" alt="Foto real del termo 2"><span>FOTO REAL 02<br><small>img/foto-2.jpg</small></span></div>
+          <div class="slot"><img data-src="img/foto-3.jpg" alt="Foto real del termo 3"><span>FOTO REAL 03<br><small>img/foto-3.jpg</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ C. CARACTERÍSTICAS ============ -->
+    <section id="caracteristicas" class="sec rust" data-status="ANÁLISIS DE STATS" data-tone="warn">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">FICHA DE PERSONAJE</p>
+          <h2 class="sec-title">ESTADÍSTICAS DE SUPERVIVENCIA</h2>
+        </header>
+        <div class="stats">
+          <article class="stat reveal">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></svg>
+            <div class="stat-body"><div class="stat-top"><h3>RESISTENCIA</h3><span>Acero inoxidable</span></div><div class="bar"><i data-level="92"></i></div></div>
+          </article>
+          <article class="stat reveal">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M10 3a2 2 0 014 0v10.2a4 4 0 11-4 0z"/></svg>
+            <div class="stat-body"><div class="stat-top"><h3>TEMPERATURA</h3><span>Conserva bebidas frías y calientes</span></div><div class="bar"><i data-level="85"></i></div></div>
+          </article>
+          <article class="stat reveal">
+            <svg viewBox="0 0 24 24" class="ico"><circle cx="11" cy="14" r="7"/><path d="M16 8l3-3M18 3l1 2 2 1"/></svg>
+            <div class="stat-body"><div class="stat-top"><h3>DISEÑO</h3><span>Apariencia única en forma de bomba</span></div><div class="bar"><i data-level="100"></i></div></div>
+          </article>
+          <article class="stat reveal">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M3 12l9-9h9v9l-9 9z"/><circle cx="16.5" cy="7.5" r="1.5"/></svg>
+            <div class="stat-body"><div class="stat-top"><h3>PRECIO</h3><span><span data-precio>$250</span> MXN</span></div><div class="bar"><i data-level="78"></i></div></div>
+          </article>
+        </div>
+        <p class="footnote reveal">* Las barras son ilustrativas, estilo videojuego. Los datos reales del producto son los que aparecen escritos.</p>
+      </div>
+    </section>
+
+    <!-- ============ D. CATÁLOGO / ADQUISICIÓN ============ -->
+    <section id="catalogo" class="sec concrete" data-status="SUMINISTROS DISPONIBLES" data-tone="ok">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">ALMACÉN CENTRAL</p>
+          <h2 class="sec-title">SOLICITAR SUMINISTRO</h2>
+        </header>
+        <div class="crate reveal">
+          <div class="crate-img"><img src="img/termo.png" alt="FIZZIÓN"></div>
+          <div class="crate-info">
+            <h3>TERMO BOMBA</h3>
+            <p class="crate-price"><span data-precio>$250</span> MXN <small>por unidad</small></p>
+            <div class="qty">
+              <span>CANTIDAD</span>
+              <button type="button" id="minus" aria-label="Quitar una unidad">−</button>
+              <output id="qty">1</output>
+              <button type="button" id="plus" aria-label="Agregar una unidad">+</button>
+            </div>
+            <p class="total">TOTAL: <b id="total">$250</b> MXN</p>
+            <button class="btn btn-big" id="order" type="button"><span class="led-b"></span>SOLICITAR SUMINISTRO</button>
+            <p class="small">Se abre WhatsApp con tu pedido listo para enviar. Pago en efectivo o transferencia.</p>
+          </div>
+        </div>
+        <div class="channels reveal">
+          <p>TAMBIÉN RECIBIMOS PEDIDOS POR:</p>
+          <div class="chips">
+            <a class="chip" data-social="instagram" href="#contacto">INSTAGRAM</a>
+            <a class="chip" data-social="tiktok" href="#contacto">TIKTOK</a>
+            <a class="chip" data-social="facebook" href="#contacto">FACEBOOK</a>
+            <span class="chip static">VENTA DIRECTA EN LA UADEO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ E. ZONA DE DISTRIBUCIÓN ============ -->
+    <section id="distribucion" class="sec rust" data-status="ZONA SEGURA" data-tone="ok">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">MAPA TÁCTICO · SECTOR CULIACÁN, SINALOA</p>
+          <h2 class="sec-title">ZONA DE ABASTECIMIENTO</h2>
+          <p class="sec-sub">Entregas en universidades y puntos de encuentro de Culiacán, Sinaloa. Toca un marcador.</p>
+        </header>
+        <div class="map-wrap reveal">
+          <svg class="map" viewBox="0 0 800 460" role="img" aria-label="Mapa postapocalíptico con zonas de entrega">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#5f7a3a" stroke-opacity=".18"/></pattern>
+              <radialGradient id="zone"><stop offset="0" stop-color="#7dff5a" stop-opacity=".5"/><stop offset="1" stop-color="#7dff5a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="#7dff5a" stop-opacity="0"/><stop offset="1" stop-color="#7dff5a" stop-opacity=".35"/></linearGradient>
+            </defs>
+            <rect width="800" height="460" fill="#0d120b"/><rect width="800" height="460" fill="url(#grid)"/>
+            <path d="M0 330 C140 290 220 380 340 340 S560 250 800 300" fill="none" stroke="#1d3a3a" stroke-width="26" opacity=".75"/>
+            <path d="M20 90 L260 150 L420 130 L620 210 L790 190" fill="none" stroke="#3a3a30" stroke-width="5" stroke-dasharray="14 8"/>
+            <path d="M300 460 L330 300 L420 130 L450 0" fill="none" stroke="#3a3a30" stroke-width="5" stroke-dasharray="14 8"/>
+            <g fill="#1a1c15" stroke="#2c2f22">
+              <polygon points="60,60 90,40 110,70 100,110 62,104"/><polygon points="520,60 560,50 575,95 530,110"/>
+              <polygon points="680,260 720,245 745,290 700,320"/><polygon points="120,230 150,215 175,250 140,275"/>
+              <polygon points="610,380 650,365 670,410 620,425"/><polygon points="230,410 270,395 290,440 240,445"/>
+            </g>
+            <g class="radar"><path d="M400 230 L400 -40 A270 270 0 0 1 640 100 Z" fill="url(#sweep)"/></g>
+            <!-- Marcadores -->
+            <g class="pin" data-title="PUNTO PRINCIPAL · UNIVERSIDAD" data-text="Zona segura de abastecimiento. Venta directa y entregas en mano entre clases." tabindex="0" role="button" aria-label="Universidad">
+              <circle cx="300" cy="230" r="46" fill="url(#zone)"/><circle class="pulse" cx="300" cy="230" r="10"/><circle cx="300" cy="230" r="7" fill="#7dff5a"/><text x="300" y="268" text-anchor="middle">UNIVERSIDAD</text>
+            </g>
+            <g class="pin" data-title="PUNTO DE ENCUENTRO ALFA" data-text="Punto de encuentro acordado contigo por mensaje. Cuéntanos dónde te queda mejor en Culiacán." tabindex="0" role="button" aria-label="Punto de encuentro alfa">
+              <circle cx="520" cy="170" r="34" fill="url(#zone)"/><circle class="pulse" cx="520" cy="170" r="8"/><circle cx="520" cy="170" r="5" fill="#ffb02e"/><text x="520" y="200" text-anchor="middle">ALFA</text>
+            </g>
+            <g class="pin" data-title="PUNTO DE ENCUENTRO BRAVO" data-text="Otro punto de encuentro en la ciudad. Lo coordinamos por WhatsApp o redes sociales." tabindex="0" role="button" aria-label="Punto de encuentro bravo">
+              <circle cx="590" cy="350" r="34" fill="url(#zone)"/><circle class="pulse" cx="590" cy="350" r="8"/><circle cx="590" cy="350" r="5" fill="#ffb02e"/><text x="590" y="380" text-anchor="middle">BRAVO</text>
+            </g>
+            <g class="pin" data-title="PUNTO DE ENCUENTRO CHARLIE" data-text="Más puntos de encuentro según tu zona. Escríbenos y lo acordamos." tabindex="0" role="button" aria-label="Punto de encuentro charlie">
+              <circle cx="160" cy="370" r="34" fill="url(#zone)"/><circle class="pulse" cx="160" cy="370" r="8"/><circle cx="160" cy="370" r="5" fill="#ffb02e"/><text x="160" y="400" text-anchor="middle">CHARLIE</text>
+            </g>
+            <text x="14" y="24" class="map-label">CULIACÁN, SINALOA · SECTOR 01</text>
+          </svg>
+          <aside class="map-panel" aria-live="polite">
+            <h3 id="pin-title">PUNTO PRINCIPAL · UNIVERSIDAD</h3>
+            <p id="pin-text">Zona segura de abastecimiento. Venta directa y entregas en mano entre clases.</p>
+            <p class="legend"><i class="d g"></i> Zona segura <i class="d o"></i> Punto de encuentro</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ F. CONTACTO ============ -->
+    <section id="contacto" class="sec concrete" data-status="RADIO ABIERTA" data-tone="ok">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">FRECUENCIA DE EMERGENCIA</p>
+          <h2 class="sec-title">ESTABLECER CONTACTO</h2>
+        </header>
+        <div class="radio-grid">
+          <a class="radio reveal" data-social="instagram" href="#contacto"><b>INSTAGRAM</b><span>Pedidos y novedades</span></a>
+          <a class="radio reveal" data-social="tiktok" href="#contacto"><b>TIKTOK</b><span>Videos del artefacto</span></a>
+          <a class="radio reveal" data-social="facebook" href="#contacto"><b>FACEBOOK</b><span>Pedidos y comunidad</span></a>
+          <a class="radio reveal" data-wa href="#contacto"><b>WHATSAPP</b><span>Línea directa de suministros</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ G. PIE DE PÁGINA ============ -->
+  <footer>
+    <div class="hazard"></div>
+    <div class="foot">
+      <strong class="foot-name">FIZZIÓN</strong>
+      <p>Sobrevive con estilo. Hidrátate como si fuera el fin del mundo.</p>
+      <p class="warn">⚠ ADVERTENCIA: el apocalipsis aún no está confirmado, pero la sed sí. Este producto solo hidrata; no explota, no destruye y no nos hacemos responsables de que presumas de más.</p>
+      <p class="tiny">© <span id="year"></span> FIZZIÓN · Culiacán, Sinaloa · Es únicamente un termo para bebidas.</p>
+    </div>
+  </footer>
+
+  <!-- Visor de imágenes (se abre al tocar cualquier foto) -->
+  <div id="lightbox" role="dialog" aria-label="Visor de imágenes" aria-hidden="true">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Siguiente">›</button>
+    <div class="lb-count" id="lb-count"></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
