@@ -12,7 +12,7 @@ const CONFIG = {
   tiktok: "https://www.tiktok.com/@tonononotonononon1/video/7590307485039283474?lang=es",
   facebook: "https://www.facebook.com/rickroll548/?checkpoint_src=any",
   // Precio por termo (se actualiza en toda la página)
-  precio: 250
+  precio: 350
 };
 
 /* ---------- Utilidades ---------- */
